@@ -83,9 +83,7 @@ const winSound = new Audio("./assets/audio/winner-game-sound-404167.mp3");
 const matchSound = new Audio("./assets/audio/success-videogame-sfx-423626.mp3");
 let soundEffects = true;
 
-let currentFocusIndex = 0;
-
-//_______________________________________________________________________________________________;
+//___________________________________________________________________________________________
 
 // Adds in the emoji cards to the game board and makes them clickable.
 function startGame() {
@@ -105,6 +103,8 @@ function startGame() {
 	// Updates the stats
 	UpdateStats();
 }
+
+//_______________________________Game Difficulty__________________________________________________
 
 function gameDifficulty(array) {
 	// empties it out the game board whenever a new game starts
@@ -141,6 +141,46 @@ function gameDifficulty(array) {
 		gameBoard.appendChild(card);
 	}
 }
+
+function easyDifficulty() {
+	// Changes only easy to true and changes the rest to False in case any of them becomes true at any point
+	easy = true;
+	medium = false;
+	hard = false;
+
+	// Changes the grid columns to be 4.
+	// Incase you picked hard that has 5 columns, which will change it back to 4 columns once easy is picked again
+	gameBoard.style.gridTemplateColumns = "repeat(4, 1fr)";
+
+	newGame();
+}
+
+function mediumDifficulty() {
+	// Changes only medium to true and changes the rest to False in case any of them becomes true at any point
+	easy = false;
+	medium = true;
+	hard = false;
+
+	// Changes the grid columns to be 4.
+	// Incase you picked hard that has 5 columns, which will change it back to 4 columns once medium is picked again
+	gameBoard.style.gridTemplateColumns = "repeat(4, 1fr)";
+
+	newGame();
+}
+
+function hardDifficulty() {
+	// Changes only hard to true and changes the rest to False in case any of them becomes true at any point
+	easy = false;
+	medium = false;
+	hard = true;
+
+	// Changes the grid columns to be 5.
+	gameBoard.style.gridTemplateColumns = "repeat(5, 1fr)";
+
+	newGame();
+}
+
+//_____________________________________Cards___________________________________________________
 
 // Flips a card when it is clicked. Checks that firstCard and secondCard are flipped before match checking
 function flipCard() {
@@ -241,6 +281,13 @@ function checkMatch() {
 	}
 }
 
+function resetCard() {
+	firstCard = null;
+	secondCard = null;
+}
+
+//________________________________________Stats_________________________________________________
+
 function UpdateStats() {
 	// Grabs the turns id element and updates the turn stats text
 	const turns = document.querySelector("#turns");
@@ -267,10 +314,7 @@ function UpdateStats() {
 	}
 }
 
-function resetCard() {
-	firstCard = null;
-	secondCard = null;
-}
+//________________________________________Game start and end_________________________________________________
 
 function newGame() {
 	// Removes the win modal from screen before starting a new game
@@ -308,43 +352,7 @@ function endGame() {
 	}
 }
 
-function easyDifficulty() {
-	// Changes only easy to true and changes the rest to False in case any of them becomes true at any point
-	easy = true;
-	medium = false;
-	hard = false;
-
-	// Changes the grid columns to be 4.
-	// Incase you picked hard that has 5 columns, which will change it back to 4 columns once easy is picked again
-	gameBoard.style.gridTemplateColumns = "repeat(4, 1fr)";
-
-	newGame();
-}
-
-function mediumDifficulty() {
-	// Changes only medium to true and changes the rest to False in case any of them becomes true at any point
-	easy = false;
-	medium = true;
-	hard = false;
-
-	// Changes the grid columns to be 4.
-	// Incase you picked hard that has 5 columns, which will change it back to 4 columns once medium is picked again
-	gameBoard.style.gridTemplateColumns = "repeat(4, 1fr)";
-
-	newGame();
-}
-
-function hardDifficulty() {
-	// Changes only hard to true and changes the rest to False in case any of them becomes true at any point
-	easy = false;
-	medium = false;
-	hard = true;
-
-	// Changes the grid columns to be 5.
-	gameBoard.style.gridTemplateColumns = "repeat(5, 1fr)";
-
-	newGame();
-}
+//________________________________________Sound_________________________________________________
 
 // A toggle to turn sound effects on or off
 function soundEffectToggle() {
