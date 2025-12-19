@@ -138,10 +138,6 @@ main {
 	pointer-events: none;
 }
 
-.card.matched {
-	pointer-events: none;
-}
-
 .card.matched img {
 	animation: bounce 0.5s ease;
 }
@@ -250,17 +246,6 @@ img {
 	margin-left: 20px;
 }
 
-@keyframes bounce {
-	0%,
-	100% {
-		transform: scale(1);
-	}
-
-	50% {
-		transform: scale(1.15);
-	}
-}
-
 /* -------------------- FOOTER -------------------- */
 
 footer {
@@ -277,4 +262,17 @@ footer {
 a {
 	text-decoration: none;
 	color: var(--color-secondary);
+}
+
+/* -------------------- ANIMATION -------------------- */
+
+@keyframes bounce {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+
+	50% {
+		transform: scale(1.15);
+	}
 }
