@@ -2,60 +2,66 @@
 
 // An array with the file path names to the emojis
 const emojis6 = [
-	"./assets/images/crying.png",
-	"./assets/images/devil.png",
-	"./assets/images/sad.png",
-	"./assets/images/sleeping.png",
-	"./assets/images/smile.png",
-	"./assets/images/smiling.png",
-	"./assets/images/crying.png",
-	"./assets/images/devil.png",
-	"./assets/images/sad.png",
-	"./assets/images/sleeping.png",
-	"./assets/images/smile.png",
-	"./assets/images/smiling.png",
+	{ id: "./assets/images/crying.png", alt: "Crying Emoji" },
+	{ id: "./assets/images/devil.png", alt: "Purple devil Emoji" },
+	{ id: "./assets/images/sad.png", alt: "Sad Emoji" },
+	{ id: "./assets/images/sleeping.png", alt: "Sleeping Emoji" },
+	{ id: "./assets/images/smile.png", alt: "Smiling with hearts Emoji" },
+	{ id: "./assets/images/smiling.png", alt: "Big smile Emoji" },
+	{ id: "./assets/images/crying.png", alt: "Crying Emoji" },
+	{ id: "./assets/images/devil.png", alt: "Purple devil Emoji" },
+	{ id: "./assets/images/sad.png", alt: "Sad Emoji" },
+	{ id: "./assets/images/sleeping.png", alt: "Sleeping Emoji" },
+	{ id: "./assets/images/smile.png", alt: "Smiling with hearts Emoji" },
+	{ id: "./assets/images/smiling.png", alt: "Big smile Emoji" },
 ];
 
 const emojis8 = [
-	"./assets/images/crying.png",
-	"./assets/images/devil.png",
-	"./assets/images/sad.png",
-	"./assets/images/sleeping.png",
-	"./assets/images/smile.png",
-	"./assets/images/smiling.png",
-	"./assets/images/angry.png",
-	"./assets/images/cold.png",
-	"./assets/images/crying.png",
-	"./assets/images/devil.png",
-	"./assets/images/sad.png",
-	"./assets/images/sleeping.png",
-	"./assets/images/smile.png",
-	"./assets/images/smiling.png",
-	"./assets/images/angry.png",
-	"./assets/images/cold.png",
+	{ id: "./assets/images/crying.png", alt: "Crying Emoji" },
+	{ id: "./assets/images/devil.png", alt: "Purple devil Emoji" },
+	{ id: "./assets/images/sad.png", alt: "Sad Emoji" },
+	{ id: "./assets/images/sleeping.png", alt: "Sleeping Emoji" },
+	{ id: "./assets/images/smile.png", alt: "Smiling with hearts Emoji" },
+	{ id: "./assets/images/smiling.png", alt: "Big smile Emoji" },
+	{ id: "./assets/images/angry.png", alt: "Red angry Emoji" },
+	{ id: "./assets/images/cold.png", alt: "Blue cold Emoji" },
+	{ id: "./assets/images/crying.png", alt: "Crying Emoji" },
+	{ id: "./assets/images/devil.png", alt: "Purple devil Emoji" },
+	{ id: "./assets/images/sad.png", alt: "Sad Emoji" },
+	{ id: "./assets/images/sleeping.png", alt: "Sleeping Emoji" },
+	{ id: "./assets/images/smile.png", alt: "Smiling with hearts Emoji" },
+	{ id: "./assets/images/smiling.png", alt: "Big smile Emoji" },
+	{ id: "./assets/images/angry.png", alt: "Red angry Emoji" },
+	{ id: "./assets/images/cold.png", alt: "Blue cold Emoji" },
 ];
 
 const emojis10 = [
-	"./assets/images/crying.png",
-	"./assets/images/devil.png",
-	"./assets/images/sad.png",
-	"./assets/images/sleeping.png",
-	"./assets/images/smile.png",
-	"./assets/images/smiling.png",
-	"./assets/images/angry.png",
-	"./assets/images/cold.png",
-	"./assets/images/happy.png",
-	"./assets/images/check.png",
-	"./assets/images/crying.png",
-	"./assets/images/devil.png",
-	"./assets/images/sad.png",
-	"./assets/images/sleeping.png",
-	"./assets/images/smile.png",
-	"./assets/images/smiling.png",
-	"./assets/images/angry.png",
-	"./assets/images/cold.png",
-	"./assets/images/happy.png",
-	"./assets/images/check.png",
+	{ id: "./assets/images/crying.png", alt: "Crying Emoji" },
+	{ id: "./assets/images/devil.png", alt: "Purple devil Emoji" },
+	{ id: "./assets/images/sad.png", alt: "Sad Emoji" },
+	{ id: "./assets/images/sleeping.png", alt: "Sleeping Emoji" },
+	{ id: "./assets/images/smile.png", alt: "Smiling with hearts Emoji" },
+	{ id: "./assets/images/smiling.png", alt: "Big smile Emoji" },
+	{ id: "./assets/images/angry.png", alt: "Red angry Emoji" },
+	{ id: "./assets/images/cold.png", alt: "Blue cold Emoji" },
+	{ id: "./assets/images/happy.png", alt: "Happy cowboy Emoji" },
+	{
+		id: "./assets/images/check.png",
+		alt: "Green square with white checkmark Emoji",
+	},
+	{ id: "./assets/images/crying.png", alt: "Crying Emoji" },
+	{ id: "./assets/images/devil.png", alt: "Purple devil Emoji" },
+	{ id: "./assets/images/sad.png", alt: "Sad Emoji" },
+	{ id: "./assets/images/sleeping.png", alt: "Sleeping Emoji" },
+	{ id: "./assets/images/smile.png", alt: "Smiling with hearts Emoji" },
+	{ id: "./assets/images/smiling.png", alt: "Big smile Emoji" },
+	{ id: "./assets/images/angry.png", alt: "Red angry Emoji" },
+	{ id: "./assets/images/cold.png", alt: "Blue cold Emoji" },
+	{ id: "./assets/images/happy.png", alt: "Happy cowboy Emoji" },
+	{
+		id: "./assets/images/check.png",
+		alt: "Green square with white checkmark Emoji",
+	},
 ];
 
 // Game board
@@ -128,14 +134,14 @@ function gameDifficulty(array) {
 		// Adds the back and front of the card using HTML format with the emoji added using template literal.
 		card.innerHTML = `
                 <div class="card-front"></div>
-                <div class="card-back"><img src="${array[i]}" alt="" /></div>
+                <div class="card-back"><img src="${array[i].id}" alt="${array[i].alt}" /></div>
         `;
 
 		// Adds an "onclick" to the card, using the flipCard function when card is clicked
 		card.onclick = flipCard;
 
 		// Adds an image dataset to the cards that goes through the randomized emoji variable
-		card.dataset.image = randomEmoji[i];
+		card.dataset.image = randomEmoji[i].id;
 
 		// Adds the card to the gameBoard
 		gameBoard.appendChild(card);
