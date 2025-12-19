@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<link rel="stylesheet" href="style.css" />
+		<link
+			rel="shortcut icon"
+			href="./assets/images/smiling.png"
+			type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap"
+			rel="stylesheet" />
+
+		<script src="main.js" defer></script>
+
+		<title>Emoji Memory Game</title>
+	</head>
+
+	<body>
+		<header>
+			<div id="sound-setting">
+				<div class="button" onclick="soundEffectToggle()">
+					Sound effects: <span id="sound-effects">On</span>
+				</div>
+			</div>
+
+			<h1>Emoji Memory Game</h1>
+
+			<div id="difficulty-buttons">
+				<div class="button" onclick="easyDifficulty()">Easy</div>
+				<div class="button" onclick="mediumDifficulty()">Medium</div>
+				<div class="button" onclick="hardDifficulty()">Hard</div>
+			</div>
+		</header>
+
+		<main>
+			<div id="game-board">
+				<!-- Gameboard added using JavaScript -->
+			</div>
+
+			<section id="stats">
+				<article class="stat-container">
+					<h2 class="stats-label">Diffuculty</h2>
+					<p class="stats-value" id="difficulty"></p>
+				</article>
+				<article class="stat-container">
+					<h2 class="stats-label">Turns</h2>
+					<p class="stats-value" id="turns"></p>
+				</article>
+				<article class="stat-container">
+					<h2 class="stats-label">Matches</h2>
+					<p class="stats-value" id="matches"></p>
+				</article>
+			</section>
+
+			<section class="modal">
+				<article class="modal-content">
+					<h2 id="win-label">You Won!</h2>
+					<div id="final-score">
+						<p id="win-score">Total turns: <span id="final-turns"></span></p>
+						<p id="win-difficulty">
+							Difficulty: <span id="difficulty-type"></span>
+						</p>
+					</div>
+
+					<div id="difficulty-buttons">
+						<div class="button" onclick="easyDifficulty()">Easy</div>
+						<div class="button" onclick="mediumDifficulty()">Medium</div>
+						<div class="button" onclick="hardDifficulty()">Hard</div>
+					</div>
+				</article>
+			</section>
+		</main>
+
+		<footer>
+			<p>Made by <a href="https://github.com/hch102025">hch102025</a></p>
+		</footer>
+	</body>
+</html>
